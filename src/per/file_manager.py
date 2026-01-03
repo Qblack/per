@@ -12,6 +12,7 @@ def process_statements(source_dir, category_map, cleanup_map):
     expenses = []
 
     for file_name in os.listdir(source_dir):
+        LOG.info("Parsing: %s" % file_name)
         file_path = os.path.join(source_dir, file_name)
         df = pd.DataFrame()
         if "scotia-visa" in file_name.lower():
@@ -24,7 +25,10 @@ def process_statements(source_dir, category_map, cleanup_map):
             df = parsers.parse_american_express_summary_file(file_path, "AMERICAN-EXPRESS").to_pandas()
         elif "rbc" in file_name.lower():
             df = parsers.parse_rbc_file(file_path, "RBC-VISA").to_pandas()
-        LOG.info("Parsed: %s" % file_name)
+        elif "ws-cash" in file_name.lower():
+            df = parsers.parse_wealth_simple_file(file_path, "WS-CASH").to_pandas()
+        elif "ws-visa" in file_name.lower():
+            df = parsers.parse_wealth_simple_file(file_path, "WS-VISA").to_pandas()
         expenses.append(df)
     LOG.info("Parsing complete - Cleaning")
     result = pd.concat(expenses)

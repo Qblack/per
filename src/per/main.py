@@ -67,8 +67,8 @@ if __name__ == "__main__":
     )
 
     # TODO figure out how to pass these nicely
-    categories_file_path = r"C:\Users\Q\Code\per\categories.yml"
-    cleanup_file_path = r"C:\Users\Q\Code\per\place_mappings.yml"
+    categories_file_path = r"Q:\repos\per\categories.yml"
+    cleanup_file_path = r"Q:\repos\per\place_mappings.yml"
     args = parser.parse_args()
 
     SOURCE_DIR = args.source_dir or get_source_dir()

@@ -204,6 +204,17 @@ class TestParsers:
         assert actual.filter(pl.col("Source") == source).shape[0] == len(og_df)
         assert actual.filter(pl.col("Clean") == "").shape[0] == len(og_df)
 
+    def test_parse_wealth_simple_file(self, faker: Faker, td_file):
+        source = f"WS-{faker.date()}"
+        actual = sut.parse_wealth_simple_file(td_file, source)
+        og_df = pd.read_csv(
+            td_file, header=None, names=["date", "transaction", "description", "amount", "balance"], parse_dates=[0]
+        )
+
+        assert "balance" not in actual
+        assert actual.filter(pl.col("Source") == source).shape[0] == len(og_df)
+        assert actual.filter(pl.col("Clean") == "").shape[0] == len(og_df)
+
     def test_parse_scotia_file(self, faker, scotia_file):
         source = f"Scotia-{faker.date()}"
 
